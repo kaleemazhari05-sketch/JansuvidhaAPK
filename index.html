@@ -1,7 +1,226 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>जन सुविधा</title><style>
-*{box-sizing:border-box}body{font-family:Arial,'Noto Sans Devanagari',sans-serif;background:#f1f5f9;color:#142033;margin:0}header{background:#075e54;color:white;padding:22px 18px;border-radius:0 0 22px 22px}h1{margin:0 0 6px}main{padding:16px;max-width:650px;margin:auto}.card{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}.service{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:12px 0}.service:last-child{border:0}.price{font-weight:bold;color:#087f5b}button{background:#087f5b;color:white;border:0;border-radius:10px;padding:11px 14px;font-weight:bold;margin:5px 4px 5px 0}button.secondary{background:#e5edf0;color:#172b35}input{padding:11px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:5px 0;font-size:16px}.hidden{display:none}.muted{color:#64748b;font-size:13px}footer{text-align:center;color:#64748b;padding:16px}
-</style></head><body><header><h1>जन सुविधा केंद्र</h1><div>आपकी सेवाएँ • शुल्क • आवेदन</div></header><main><div class="card"><h3>उपलब्ध सेवाएँ</h3><div id="list"></div><p class="muted">यह प्रारंभिक ऑफलाइन ऐप है। डेटा इसी मोबाइल में सेव होता है।</p></div><div class="card"><button onclick="admin()">एडमिन / फीस मैनेज करें</button><div id="panel" class="hidden"><h3>सेवा जोड़ें / संपादित करें</h3><input id="nm" placeholder="सेवा का नाम"><input id="fee" type="number" placeholder="फीस (₹)"><button onclick="add()">सेवा सेव करें</button><div id="editlist"></div><button class="secondary" onclick="admin()">बंद करें</button></div></div></main><footer>जन सुविधा • ऑफलाइन संस्करण 1.0</footer><script>
-let data=JSON.parse(localStorage.getItem('services')||'null')||[{name:'आधार कार्ड सेवा',fee:50},{name:'पैन कार्ड आवेदन',fee:150},{name:'आयुष्मान कार्ड',fee:50},{name:'राशन कार्ड आवेदन',fee:100},{name:'वोटर कार्ड',fee:50},{name:'श्रमिक कार्ड',fee:100},{name:'ऑनलाइन फॉर्म',fee:100},{name:'प्रिंट / फोटो कॉपी',fee:5}];let chosen=-1;
-function save(){localStorage.setItem('services',JSON.stringify(data));draw()}function draw(){document.getElementById('list').innerHTML=data.map(x=>`<div class="service"><span>${esc(x.name)}</span><span class="price">₹${x.fee}</span></div>`).join('');document.getElementById('editlist').innerHTML=data.map((x,i)=>`<div class="service"><span>${esc(x.name)} — ₹${x.fee}</span><button class="secondary" onclick="pick(${i})">बदलें</button><button onclick="del(${i})">हटाएँ</button></div>`).join('')}
-function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function admin(){document.getElementById('panel').classList.toggle('hidden')}function pick(i){chosen=i;nm.value=data[i].name;fee.value=data[i].fee}function add(){let n=nm.value.trim(),f=fee.value;if(!n||f===''){alert('नाम और फीस भरें');return}if(chosen>=0){data[chosen]={name:n,fee:Number(f)};chosen=-1}else data.push({name:n,fee:Number(f)});nm.value='';fee.value='';save()}function del(i){if(confirm('यह सेवा हटाएँ?')){data.splice(i,1);save()}}draw();
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जन सुविधा केंद्र</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#142033;margin:0}
+header{background:#075e54;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+h1{margin:0 0 6px}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
+input,select{padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:6px 0;font-size:16px;background:white}
+button{background:#087f5b;color:white;border:0;border-radius:10px;padding:11px 14px;font-weight:bold;margin:5px 4px 5px 0}
+.secondary{background:#e5edf0;color:#172b35}
+.service{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0}
+.price{font-weight:bold;color:#087f5b}
+.hidden{display:none}
+.muted{color:#64748b;font-size:13px}
+.stat{background:#e6f6ef;padding:14px;border-radius:12px;margin:8px 0}
+footer{text-align:center;color:#64748b;padding:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>जन सुविधा केंद्र</h1>
+<div>आपकी सेवाएँ • शुल्क • ग्राहक रिकॉर्ड</div>
+</header>
+<main>
+
+<div class="card">
+<h3>आज की कमाई</h3>
+<div class="stat">
+आज के ग्राहक: <b id="todayCount">0</b><br><br>
+आज की कुल कमाई: <b id="todayTotal">₹0</b>
+</div>
+</div>
+
+<div class="card">
+<h3>नया ग्राहक जोड़ें</h3>
+<input id="customer" placeholder="ग्राहक का पूरा नाम">
+<input id="mobile" type="tel" maxlength="10" placeholder="मोबाइल नंबर">
+
+<label>सेवा चुनें</label>
+<select id="service" onchange="changeFee()"></select>
+
+<label>जमा फीस (₹)</label>
+<input id="amount" type="number" placeholder="फीस">
+
+<button onclick="saveCustomer()">ग्राहक सेव करें</button>
+<p class="muted">ग्राहक की जानकारी सेव होने के बाद रिकॉर्ड में दिखाई देगी।</p>
+</div>
+
+<div class="card">
+<h3>ग्राहकों का रिकॉर्ड</h3>
+<input id="search" placeholder="नाम या मोबाइल से खोजें" oninput="drawRecords()">
+<div id="records"></div>
+</div>
+
+<div class="card">
+<button onclick="admin()">एडमिन / फीस मैनेज करें</button>
+<div id="panel" class="hidden">
+<h3>सेवा जोड़ें / संपादित करें</h3>
+<input id="nm" placeholder="सेवा का नाम">
+<input id="fee" type="number" placeholder="फीस (₹)">
+<button onclick="add()">सेवा सेव करें</button>
+<div id="editlist"></div>
+<button class="secondary" onclick="admin()">बंद करें</button>
+</div>
+</div>
+
+</main>
+<footer>जन सुविधा केंद्र • संस्करण 2.0</footer>
+
+<script>
+let data=JSON.parse(localStorage.getItem('services')||'null')||[
+{name:'आधार कार्ड सेवा',fee:50},
+{name:'पैन कार्ड आवेदन',fee:150},
+{name:'आयुष्मान कार्ड',fee:50},
+{name:'राशन कार्ड आवेदन',fee:100},
+{name:'वोटर कार्ड',fee:50},
+{name:'श्रमिक कार्ड',fee:100},
+{name:'ऑनलाइन फॉर्म',fee:100},
+{name:'प्रिंट / फोटो कॉपी',fee:5}
+];
+
+let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let chosen=-1;
+
+function saveServices(){
+localStorage.setItem('services',JSON.stringify(data));
+draw();
+}
+
+function draw(){
+document.getElementById('service').innerHTML=
+data.map((x,i)=>`<option value="${i}">${esc(x.name)} - ₹${x.fee}</option>`).join('');
+document.getElementById('editlist').innerHTML=
+data.map((x,i)=>`
+<div class="service">
+<span>${esc(x.name)} — ₹${x.fee}</span>
+<button class="secondary" onclick="pick(${i})">बदलें</button>
+<button onclick="del(${i})">हटाएँ</button>
+</div>`).join('');
+changeFee();
+}
+
+function changeFee(){
+let i=Number(document.getElementById('service').value);
+if(data[i]) document.getElementById('amount').value=data[i].fee;
+}
+
+function saveCustomer(){
+let name=document.getElementById('customer').value.trim();
+let mobile=document.getElementById('mobile').value.trim();
+let i=Number(document.getElementById('service').value);
+let amount=Number(document.getElementById('amount').value);
+
+if(!name){alert('ग्राहक का नाम भरें');return}
+if(mobile && !/^[0-9]{10}$/.test(mobile)){
+alert('सही 10 अंकों का मोबाइल नंबर डालें');return;
+}
+if(!data[i]){alert('पहले कोई सेवा जोड़ें');return}
+if(!Number.isFinite(amount)||amount<0){
+alert('सही फीस डालें');return;
+}
+
+customers.unshift({
+id:Date.now(),
+name:name,
+mobile:mobile,
+service:data[i].name,
+amount:amount,
+date:new Date().toLocaleDateString('en-CA')
+});
+
+localStorage.setItem('customers',JSON.stringify(customers));
+
+document.getElementById('customer').value='';
+document.getElementById('mobile').value='';
+changeFee();
+
+drawRecords();
+alert('ग्राहक सफलतापूर्वक सेव हो गया!');
+}
+
+function drawRecords(){
+let q=document.getElementById('search').value.toLowerCase();
+let list=customers.filter(x=>
+x.name.toLowerCase().includes(q)||x.mobile.includes(q)
+);
+
+document.getElementById('records').innerHTML=list.length?
+list.map(x=>`
+<div class="service">
+<div>
+<b>${esc(x.name)}</b><br>
+<span class="muted">${esc(x.mobile||'मोबाइल नहीं दिया')}</span><br>
+${esc(x.service)}<br>
+<b class="price">₹${x.amount}</b>
+<br><span class="muted">${x.date}</span>
+</div>
+<button onclick="removeCustomer(${x.id})">हटाएँ</button>
+</div>`).join('')
+:'<p class="muted">अभी कोई ग्राहक रिकॉर्ड नहीं है।</p>';
+
+let today=new Date().toLocaleDateString('en-CA');
+let todays=customers.filter(x=>x.date===today);
+document.getElementById('todayCount').innerText=todays.length;
+document.getElementById('todayTotal').innerText='₹'+todays.reduce((s,x)=>s+Number(x.amount),0);
+}
+
+function removeCustomer(id){
+if(confirm('क्या यह ग्राहक रिकॉर्ड हटाना चाहते हैं?')){
+customers=customers.filter(x=>x.id!==id);
+localStorage.setItem('customers',JSON.stringify(customers));
+drawRecords();
+}
+}
+
+function esc(t){
+return String(t).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function admin(){
+document.getElementById('panel').classList.toggle('hidden');
+}
+
+function pick(i){
+chosen=i;
+document.getElementById('nm').value=data[i].name;
+document.getElementById('fee').value=data[i].fee;
+}
+
+function add(){
+let n=document.getElementById('nm').value.trim();
+let f=document.getElementById('fee').value;
+if(!n||f===''||Number(f)<0){alert('नाम और सही फीस भरें');return}
+
+if(chosen>=0){
+data[chosen]={name:n,fee:Number(f)};
+chosen=-1;
+}else{
+data.push({name:n,fee:Number(f)});
+}
+document.getElementById('nm').value='';
+document.getElementById('fee').value='';
+saveServices();
+}
+
+function del(i){
+if(confirm('यह सेवा हटाएँ?')){
+data.splice(i,1);
+saveServices();
+}
+}
+
+draw();
+drawRecords();
+</script>
+</body>
+</html>
