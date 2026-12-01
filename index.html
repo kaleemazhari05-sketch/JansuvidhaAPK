@@ -3,79 +3,203 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>जन सुविधा केंद्र</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f1f5f9;color:#142033;margin:0}
-header{background:#075e54;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
-h1{margin:0 0 6px}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
-input,select{padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:6px 0;font-size:16px;background:white}
-button{background:#087f5b;color:white;border:0;border-radius:10px;padding:11px 14px;font-weight:bold;margin:5px 4px 5px 0}
-.secondary{background:#e5edf0;color:#172b35}
-.service{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0}
-.price{font-weight:bold;color:#087f5b}
-.hidden{display:none}
-.muted{color:#64748b;font-size:13px}
-.stat{background:#e6f6ef;padding:14px;border-radius:12px;margin:8px 0}
-footer{text-align:center;color:#64748b;padding:16px}
+body{margin:0;background:#f3f6fb;color:#17243a;font-family:Arial,'Noto Sans Devanagari',sans-serif;padding-bottom:85px}
+header{background:linear-gradient(130deg,#123d72,#1679c5);color:white;padding:20px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:23px;font-weight:800}
+.sub{font-size:12px;opacity:.85;margin-top:5px}
+.avatar{width:48px;height:48px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:25px;overflow:hidden}
+.avatar img,.profile-img img{width:100%;height:100%;object-fit:cover}
+main{max-width:650px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.welcome{font-weight:bold;margin:7px 0 14px}
+.hero{background:linear-gradient(125deg,#123d72,#2189d4);color:white;border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 7px 18px #1679c533}
+.hero small{opacity:.85}
+.hero h1{font-size:32px;margin:10px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}
+.stat{background:white;border-radius:16px;padding:15px;box-shadow:0 3px 12px #14243a0a}
+.stat .ico{font-size:23px}
+.stat small{display:block;color:#78869a;margin:8px 0}
+.stat b{font-size:21px}
+.card{background:white;border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:0 3px 14px #14243a0b}
+.heading{font-size:17px;font-weight:800;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#f1f6fc;border:1px solid #e6edf6;border-radius:14px;padding:14px 4px;text-align:center;cursor:pointer}
+.tile span{display:block;font-size:25px;margin-bottom:8px}
+.tile b{font-size:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce4ed;border-radius:11px;margin:6px 0 13px;font-size:15px;background:#fbfdff;color:#17243a}
+textarea{min-height:75px;resize:vertical}
+label{font-size:13px;font-weight:bold;color:#526176}
+button{background:#176fc0;color:white;border:0;border-radius:11px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer}
+button.full{width:100%}
+button.secondary{background:#edf3fa;color:#244465}
+button.danger{background:#fff0f0;color:#bd3838}
+button.green{background:#07865c}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.record{padding:13px 0;border-bottom:1px solid #edf0f5}
+.record:last-child{border:0}
+.muted{font-size:12px;color:#8995a6;margin-top:5px}
+.amount{color:#07865c;font-weight:bold}
+.hidden{display:none!important}
+.profile-head{text-align:center;padding:15px}
+.profile-img{width:95px;height:95px;border-radius:50%;background:#eaf2fb;margin:auto auto 12px;display:grid;place-items:center;font-size:42px;overflow:hidden;border:3px solid #e3edf8}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000010;z-index:20}
+.nav button{background:transparent;color:#78869a;padding:5px 2px;font-size:11px;flex:1}
+.nav button.active{color:#176fc0}
+.nav span{display:block;font-size:20px;margin-bottom:4px}
+footer{text-align:center;color:#9aa5b5;font-size:11px;padding:15px}
+hr{border:0;border-top:1px solid #e5eaf0;margin:13px 0}
+@media print{
+body{background:white;padding:0}
+body *{visibility:hidden}
+#printArea,#printArea *{visibility:visible}
+#printArea{position:absolute;left:0;top:0;width:100%;padding:20px}
+.no-print{display:none!important}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>जन सुविधा केंद्र</h1>
-<div>आपकी सेवाएँ • शुल्क • ग्राहक रिकॉर्ड</div>
+<div class="top">
+<div>
+<div class="brand" id="headerName">जन सुविधा केंद्र</div>
+<div class="sub">आपका अपना डिजिटल सेवा केंद्र</div>
+</div>
+<div class="avatar" id="headerLogo">🏢</div>
+</div>
 </header>
+
 <main>
 
+<section id="home" class="page active">
+<div class="welcome">नमस्कार! आपका स्वागत है 👋</div>
+<div class="hero">
+<small>आज की कुल कमाई</small>
+<h1 id="todayTotal">₹0</h1>
+<small>आपके सेवा केंद्र का दैनिक हिसाब</small>
+</div>
+<div class="stats">
+<div class="stat"><div class="ico">👥</div><small>आज के ग्राहक</small><b id="todayCount">0</b></div>
+<div class="stat"><div class="ico">💰</div><small>इस महीने की कमाई</small><b id="monthTotal">₹0</b></div>
+<div class="stat"><div class="ico">📋</div><small>कुल ग्राहक</small><b id="allCount">0</b></div>
+<div class="stat"><div class="ico">🗂️</div><small>कुल सेवाएँ</small><b id="serviceCount">0</b></div>
+</div>
 <div class="card">
-<h3>आज की कमाई</h3>
-<div class="stat">
-आज के ग्राहक: <b id="todayCount">0</b><br><br>
-आज की कुल कमाई: <b id="todayTotal">₹0</b>
+<div class="heading">त्वरित सुविधाएँ</div>
+<div class="grid">
+<div class="tile" onclick="go('addPage')"><span>➕</span><b>नया ग्राहक</b></div>
+<div class="tile" onclick="go('recordsPage')"><span>👥</span><b>ग्राहक रिकॉर्ड</b></div>
+<div class="tile" onclick="go('servicesPage')"><span>⚙️</span><b>सेवाएँ व फीस</b></div>
+<div class="tile" onclick="go('reportPage')"><span>📊</span><b>कमाई रिपोर्ट</b></div>
+<div class="tile" onclick="go('profilePage')"><span>🏢</span><b>मेरी प्रोफाइल</b></div>
+<div class="tile" onclick="backup()"><span>💾</span><b>डेटा बैकअप</b></div>
 </div>
 </div>
-
 <div class="card">
-<h3>नया ग्राहक जोड़ें</h3>
-<input id="customer" placeholder="ग्राहक का पूरा नाम">
-<input id="mobile" type="tel" maxlength="10" placeholder="मोबाइल नंबर">
+<div class="heading">हाल के ग्राहक</div>
+<div id="recent"></div>
+</div>
+</section>
 
+<section id="addPage" class="page">
+<div class="card">
+<div class="heading">➕ नया ग्राहक जोड़ें</div>
+<label>ग्राहक का पूरा नाम</label>
+<input id="customer" placeholder="ग्राहक का नाम">
+<label>मोबाइल नंबर</label>
+<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
 <label>सेवा चुनें</label>
 <select id="service" onchange="changeFee()"></select>
-
 <label>जमा फीस (₹)</label>
-<input id="amount" type="number" placeholder="फीस">
-
-<button onclick="saveCustomer()">ग्राहक सेव करें</button>
-<p class="muted">ग्राहक की जानकारी सेव होने के बाद रिकॉर्ड में दिखाई देगी।</p>
+<input id="amount" type="number" min="0" placeholder="फीस">
+<button class="full green" onclick="saveCustomer()">ग्राहक सेव करें ✓</button>
 </div>
+</section>
 
+<section id="recordsPage" class="page">
 <div class="card">
-<h3>ग्राहकों का रिकॉर्ड</h3>
+<div class="heading">👥 ग्राहक रिकॉर्ड</div>
 <input id="search" placeholder="नाम या मोबाइल से खोजें" oninput="drawRecords()">
 <div id="records"></div>
 </div>
+</section>
 
+<section id="servicesPage" class="page">
 <div class="card">
-<button onclick="admin()">एडमिन / फीस मैनेज करें</button>
-<div id="panel" class="hidden">
-<h3>सेवा जोड़ें / संपादित करें</h3>
+<div class="heading">⚙️ सेवा और फीस मैनेजमेंट</div>
+<label>सेवा का नाम</label>
 <input id="nm" placeholder="सेवा का नाम">
-<input id="fee" type="number" placeholder="फीस (₹)">
-<button onclick="add()">सेवा सेव करें</button>
+<label>फीस (₹)</label>
+<input id="fee" type="number" min="0" placeholder="फीस">
+<button class="full" onclick="addService()">सेवा सेव करें</button>
 <div id="editlist"></div>
-<button class="secondary" onclick="admin()">बंद करें</button>
 </div>
+</section>
+
+<section id="reportPage" class="page">
+<div class="card">
+<div class="heading">📊 कमाई की रिपोर्ट</div>
+<div class="stat"><small>आज की कमाई</small><b id="rToday">₹0</b></div>
+<div class="stat"><small>इस महीने की कमाई</small><b id="rMonth">₹0</b></div>
+<div class="stat"><small>कुल कमाई</small><b id="rAll">₹0</b></div>
+<div class="stat"><small>कुल ग्राहक</small><b id="rCount">0</b></div>
 </div>
+</section>
+
+<section id="profilePage" class="page">
+<div class="card">
+<div class="profile-head">
+<div class="profile-img" id="profilePreview">🏢</div>
+<h2 id="profileDisplay">जन सुविधा केंद्र</h2>
+<div class="muted">आपकी दुकान की प्रोफाइल</div>
+</div>
+<div class="heading">✏️ प्रोफाइल एडिट करें</div>
+<label>दुकान का नाम</label>
+<input id="pName" placeholder="दुकान का नाम">
+<label>संचालक का नाम</label>
+<input id="pOwner" placeholder="संचालक का नाम">
+<label>मोबाइल नंबर</label>
+<input id="pMobile" type="tel" maxlength="10" placeholder="मोबाइल नंबर">
+<label>दुकान का पता</label>
+<textarea id="pAddress" placeholder="दुकान का पूरा पता"></textarea>
+<label>प्रोफाइल फोटो / लोगो</label>
+<input id="pPhoto" type="file" accept="image/*">
+<button class="full" onclick="saveProfile()">प्रोफाइल सेव करें ✓</button>
+</div>
+<div class="card">
+<div class="heading">💾 डेटा बैकअप</div>
+<p class="muted">अपने ग्राहक, फीस और प्रोफाइल का बैकअप डाउनलोड करें।</p>
+<button class="full secondary" onclick="backup()">बैकअप डाउनलोड करें</button>
+</div>
+</section>
+
+<section id="receiptPage" class="page">
+<div class="card" id="printArea">
+<div id="receipt"></div>
+</div>
+<button class="full no-print" onclick="window.print()">🖨️ रसीद प्रिंट करें</button>
+</section>
 
 </main>
-<footer>जन सुविधा केंद्र • संस्करण 2.0</footer>
+
+<nav class="nav">
+<button class="active" onclick="go('home')"><span>🏠</span>होम</button>
+<button onclick="go('addPage')"><span>➕</span>नया ग्राहक</button>
+<button onclick="go('recordsPage')"><span>👥</span>रिकॉर्ड</button>
+<button onclick="go('reportPage')"><span>📊</span>रिपोर्ट</button>
+<button onclick="go('profilePage')"><span>👤</span>प्रोफाइल</button>
+</nav>
+
+<footer>जन सुविधा केंद्र • प्रोफेशनल संस्करण 3.0</footer>
 
 <script>
-let data=JSON.parse(localStorage.getItem('services')||'null')||[
+const defaultServices=[
 {name:'आधार कार्ड सेवा',fee:50},
 {name:'पैन कार्ड आवेदन',fee:150},
 {name:'आयुष्मान कार्ड',fee:50},
@@ -86,108 +210,56 @@ let data=JSON.parse(localStorage.getItem('services')||'null')||[
 {name:'प्रिंट / फोटो कॉपी',fee:5}
 ];
 
+let data=JSON.parse(localStorage.getItem('services')||'null')||defaultServices;
 let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let profile=JSON.parse(localStorage.getItem('profile')||'null')||{
+name:'जन सुविधा केंद्र',owner:'',mobile:'',address:'',photo:''
+};
 let chosen=-1;
 
-function saveServices(){
-localStorage.setItem('services',JSON.stringify(data));
-draw();
+function today(){return new Date().toLocaleDateString('en-CA')}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateMonth(d){return String(d||'').slice(0,7)===today().slice(0,7)}
+
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+let ids=['home','addPage','recordsPage','reportPage','profilePage'];
+let index=ids.indexOf(id);
+if(index>=0)document.querySelectorAll('.nav button')[index].classList.add('active');
+refresh();
 }
 
 function draw(){
-document.getElementById('service').innerHTML=
-data.map((x,i)=>`<option value="${i}">${esc(x.name)} - ₹${x.fee}</option>`).join('');
-document.getElementById('editlist').innerHTML=
-data.map((x,i)=>`
-<div class="service">
-<span>${esc(x.name)} — ₹${x.fee}</span>
+document.getElementById('service').innerHTML=data.map((x,i)=>
+`<option value="${i}">${esc(x.name)} - ${money(x.fee)}</option>`).join('');
+document.getElementById('editlist').innerHTML=data.map((x,i)=>`
+<div class="record row">
+<div><b>${esc(x.name)}</b><div class="muted">${money(x.fee)}</div></div>
+<div>
 <button class="secondary" onclick="pick(${i})">बदलें</button>
-<button onclick="del(${i})">हटाएँ</button>
+<button class="danger" onclick="delService(${i})">हटाएँ</button>
+</div>
 </div>`).join('');
 changeFee();
 }
 
 function changeFee(){
 let i=Number(document.getElementById('service').value);
-if(data[i]) document.getElementById('amount').value=data[i].fee;
+if(data[i])document.getElementById('amount').value=data[i].fee;
 }
 
-function saveCustomer(){
-let name=document.getElementById('customer').value.trim();
-let mobile=document.getElementById('mobile').value.trim();
-let i=Number(document.getElementById('service').value);
-let amount=Number(document.getElementById('amount').value);
-
-if(!name){alert('ग्राहक का नाम भरें');return}
-if(mobile && !/^[0-9]{10}$/.test(mobile)){
-alert('सही 10 अंकों का मोबाइल नंबर डालें');return;
-}
-if(!data[i]){alert('पहले कोई सेवा जोड़ें');return}
-if(!Number.isFinite(amount)||amount<0){
-alert('सही फीस डालें');return;
-}
-
-customers.unshift({
-id:Date.now(),
-name:name,
-mobile:mobile,
-service:data[i].name,
-amount:amount,
-date:new Date().toLocaleDateString('en-CA')
-});
-
-localStorage.setItem('customers',JSON.stringify(customers));
-
-document.getElementById('customer').value='';
-document.getElementById('mobile').value='';
-changeFee();
-
-drawRecords();
-alert('ग्राहक सफलतापूर्वक सेव हो गया!');
-}
-
-function drawRecords(){
-let q=document.getElementById('search').value.toLowerCase();
-let list=customers.filter(x=>
-x.name.toLowerCase().includes(q)||x.mobile.includes(q)
-);
-
-document.getElementById('records').innerHTML=list.length?
-list.map(x=>`
-<div class="service">
-<div>
-<b>${esc(x.name)}</b><br>
-<span class="muted">${esc(x.mobile||'मोबाइल नहीं दिया')}</span><br>
-${esc(x.service)}<br>
-<b class="price">₹${x.amount}</b>
-<br><span class="muted">${x.date}</span>
-</div>
-<button onclick="removeCustomer(${x.id})">हटाएँ</button>
-</div>`).join('')
-:'<p class="muted">अभी कोई ग्राहक रिकॉर्ड नहीं है।</p>';
-
-let today=new Date().toLocaleDateString('en-CA');
-let todays=customers.filter(x=>x.date===today);
-document.getElementById('todayCount').innerText=todays.length;
-document.getElementById('todayTotal').innerText='₹'+todays.reduce((s,x)=>s+Number(x.amount),0);
-}
-
-function removeCustomer(id){
-if(confirm('क्या यह ग्राहक रिकॉर्ड हटाना चाहते हैं?')){
-customers=customers.filter(x=>x.id!==id);
-localStorage.setItem('customers',JSON.stringify(customers));
-drawRecords();
-}
-}
-
-function esc(t){
-return String(t).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-function admin(){
-document.getElementById('panel').classList.toggle('hidden');
+function addService(){
+let n=document.getElementById('nm').value.trim();
+let f=document.getElementById('fee').value;
+if(!n||f===''||Number(f)<0){alert('सेवा का नाम और सही फीस भरें');return}
+if(chosen>=0){data[chosen]={name:n,fee:Number(f)};chosen=-1}
+else data.push({name:n,fee:Number(f)});
+document.getElementById('nm').value='';
+document.getElementById('fee').value='';
+saveServices();
 }
 
 function pick(i){
@@ -196,31 +268,164 @@ document.getElementById('nm').value=data[i].name;
 document.getElementById('fee').value=data[i].fee;
 }
 
-function add(){
-let n=document.getElementById('nm').value.trim();
-let f=document.getElementById('fee').value;
-if(!n||f===''||Number(f)<0){alert('नाम और सही फीस भरें');return}
-
-if(chosen>=0){
-data[chosen]={name:n,fee:Number(f)};
-chosen=-1;
-}else{
-data.push({name:n,fee:Number(f)});
-}
-document.getElementById('nm').value='';
-document.getElementById('fee').value='';
-saveServices();
-}
-
-function del(i){
-if(confirm('यह सेवा हटाएँ?')){
+function delService(i){
+if(confirm('क्या यह सेवा हटानी है?')){
 data.splice(i,1);
 saveServices();
 }
 }
 
+function saveServices(){
+localStorage.setItem('services',JSON.stringify(data));
 draw();
+refresh();
+}
+
+function saveCustomer(){
+let name=document.getElementById('customer').value.trim();
+let mobile=document.getElementById('mobile').value.trim();
+let i=Number(document.getElementById('service').value);
+let amount=Number(document.getElementById('amount').value);
+if(!name){alert('ग्राहक का नाम भरें');return}
+if(mobile&&!/^[0-9]{10}$/.test(mobile)){alert('सही 10 अंकों का मोबाइल नंबर डालें');return}
+if(!data[i]){alert('पहले कोई सेवा जोड़ें');return}
+if(document.getElementById('amount').value===''||!Number.isFinite(amount)||amount<0){alert('सही फीस डालें');return}
+
+let record={
+id:Date.now(),name:name,mobile:mobile,
+service:data[i].name,amount:amount,
+date:today(),time:new Date().toLocaleTimeString('hi-IN')
+};
+customers.unshift(record);
+localStorage.setItem('customers',JSON.stringify(customers));
+document.getElementById('customer').value='';
+document.getElementById('mobile').value='';
+refresh();
+showReceipt(record);
+go('receiptPage');
+}
+
+function showReceipt(x){
+document.getElementById('receipt').innerHTML=`
+<div style="text-align:center">
+<div style="font-size:24px;font-weight:bold">${esc(profile.name)}</div>
+<div>${esc(profile.address)}</div>
+<div>${esc(profile.mobile)}</div>
+<h3>सेवा शुल्क रसीद</h3>
+<hr>
+</div>
+<p>रसीद नंबर: ${x.id}</p>
+<p>दिनांक: ${esc(x.date)}</p>
+<hr>
+<p>ग्राहक का नाम: <b>${esc(x.name)}</b></p>
+<p>मोबाइल नंबर: ${esc(x.mobile||'नहीं दिया')}</p>
+<p>सेवा: ${esc(x.service)}</p>
+<h2 style="text-align:right">कुल फीस: ${money(x.amount)}</h2>
+<hr>
+<p style="text-align:center">धन्यवाद! पुनः पधारें।</p>`;
+}
+
+function drawRecords(){
+let q=(document.getElementById('search').value||'').toLowerCase();
+let list=customers.filter(x=>
+String(x.name||'').toLowerCase().includes(q)||
+String(x.mobile||'').includes(q)
+);
+document.getElementById('records').innerHTML=list.length?list.map(x=>`
+<div class="record">
+<div class="row">
+<div><b>${esc(x.name)}</b><div class="muted">${esc(x.mobile||'मोबाइल नहीं दिया')}</div></div>
+<b class="amount">${money(x.amount)}</b>
+</div>
+<div class="muted">${esc(x.service)} • ${esc(x.date)}</div>
+<div style="margin-top:8px">
+<button class="secondary" onclick="showSavedReceipt(${x.id})">रसीद देखें</button>
+<button class="danger" onclick="removeCustomer(${x.id})">हटाएँ</button>
+</div>
+</div>`).join(''):'<p class="muted">कोई ग्राहक रिकॉर्ड नहीं मिला।</p>';
+}
+
+function showSavedReceipt(id){
+let x=customers.find(c=>c.id===id);
+if(x){showReceipt(x);go('receiptPage')}
+}
+
+function removeCustomer(id){
+if(confirm('क्या यह ग्राहक रिकॉर्ड हटाना चाहते हैं?')){
+customers=customers.filter(x=>x.id!==id);
+localStorage.setItem('customers',JSON.stringify(customers));
+refresh();
+}
+}
+
+function refresh(){
+let t=customers.filter(x=>x.date===today());
+let m=customers.filter(x=>dateMonth(x.date));
+let sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
+document.getElementById('todayTotal').innerText=money(sum(t));
+document.getElementById('todayCount').innerText=t.length;
+document.getElementById('monthTotal').innerText=money(sum(m));
+document.getElementById('allCount').innerText=customers.length;
+document.getElementById('serviceCount').innerText=data.length;
+document.getElementById('rToday').innerText=money(sum(t));
+document.getElementById('rMonth').innerText=money(sum(m));
+document.getElementById('rAll').innerText=money(sum(customers));
+document.getElementById('rCount').innerText=customers.length;
+document.getElementById('recent').innerHTML=customers.slice(0,5).map(x=>`
+<div class="record row">
+<div><b>${esc(x.name)}</b><div class="muted">${esc(x.service)}</div></div>
+<b class="amount">${money(x.amount)}</b>
+</div>`).join('')||'<p class="muted">अभी कोई ग्राहक नहीं है।</p>';
 drawRecords();
+}
+
+function loadProfile(){
+document.getElementById('pName').value=profile.name||'';
+document.getElementById('pOwner').value=profile.owner||'';
+document.getElementById('pMobile').value=profile.mobile||'';
+document.getElementById('pAddress').value=profile.address||'';
+document.getElementById('profileDisplay').innerText=profile.name||'जन सुविधा केंद्र';
+document.getElementById('headerName').innerText=profile.name||'जन सुविधा केंद्र';
+let img=profile.photo?`<img src="${profile.photo}" alt="Logo">`:'🏢';
+document.getElementById('profilePreview').innerHTML=img;
+document.getElementById('headerLogo').innerHTML=profile.photo?`<img src="${profile.photo}" alt="Logo">`:'🏢';
+}
+
+function saveProfile(){
+profile.name=document.getElementById('pName').value.trim()||'जन सुविधा केंद्र';
+profile.owner=document.getElementById('pOwner').value.trim();
+profile.mobile=document.getElementById('pMobile').value.trim();
+profile.address=document.getElementById('pAddress').value.trim();
+let file=document.getElementById('pPhoto').files[0];
+function finish(){
+localStorage.setItem('profile',JSON.stringify(profile));
+loadProfile();
+alert('प्रोफाइल सेव हो गई!');
+}
+if(file){
+if(file.size>1500000){alert('कृपया 1.5 MB से छोटी फोटो चुनें');return}
+let reader=new FileReader();
+reader.onload=()=>{profile.photo=reader.result;finish()};
+reader.readAsDataURL(file);
+}else finish();
+}
+
+function backup(){
+let backupData={
+services:data,customers:customers,profile:profile
+};
+let blob=new Blob([JSON.stringify(backupData,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;
+a.download='jan-seva-backup.json';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+draw();
+loadProfile();
+refresh();
 </script>
 </body>
 </html>
